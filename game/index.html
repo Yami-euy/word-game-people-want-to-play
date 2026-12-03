@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RANTAI KATA — Sambung Kata Indonesia</title>
+<link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+<div id="app">
+  <header id="hud">
+    <div class="hud-block"><span class="hud-label">SKOR</span><span id="hud-score" class="hud-value">0</span></div>
+    <div class="hud-block"><span class="hud-label">RANTAI</span><span id="hud-chain" class="hud-value">0</span></div>
+    <div class="hud-block"><span class="hud-label">TERBAIK</span><span id="hud-best" class="hud-value">0</span></div>
+    <div class="hud-block"><span class="hud-label">NYAWA</span><span id="hud-lives" class="hud-value hearts">♥♥♥</span></div>
+    <div class="hud-block"><span class="hud-label">KOMBO</span><span id="hud-combo" class="hud-value">Kombo x1</span></div>
+  </header>
+
+  <div id="timer"><div id="timer-fill"></div><span id="timer-text">15 dtk</span></div>
+
+  <!-- Title screen: rules, controls and the wordplay, on screen for the judge. -->
+  <section id="screen-title">
+    <h1>RANTAI KATA</h1>
+    <p class="tagline">Sambung kata Indonesia secepat mungkin — tiap kata harus mulai dari huruf terakhir kata sebelumnya!</p>
+    <div class="howto">
+      <h2>Cara main</h2>
+      <ol>
+        <li><b>Ketik sebuah kata Indonesia</b> yang diawali huruf besar di layar, lalu tekan <b>Enter</b> atau tombol <b>Kirim</b>.</li>
+        <li>Kata harus <b>benar</b> (ada di kamus), <b>minimal 3 huruf</b>, dan <b>belum dipakai</b> di rantai ini.</li>
+        <li>Tiap kata memberi <b>10 poin per huruf</b> dikali kombo. Tiap kata ke-5 adalah <b>KATA EMAS</b> — poin ganda!</li>
+        <li>Waktu tiap kata makin singkat. Kata salah tidak mengurangi nyawa, tapi <b>waktu habis mengurangi 1 nyawa</b>. Nyawa habis = rantai putus.</li>
+        <li><b>Petunjuk</b> (3x per game, −25 poin) membisikkan satu kata yang bisa dipakai.</li>
+      </ol>
+      <p class="howto-example">Contoh: <b>MATAHARI</b> → <b>IKAN</b> → <b>NASI</b> → <b>INDAH</b> → <b>HARI</b> …</p>
+      <p class="howto-note">Twist-nya: huruf terakhir kata yang kamu mainkan menentukan kata berikutnya — satu huruf salah arah bisa mengunci rantaimu.</p>
+    </div>
+    <button id="btn-start" class="big-button">▶ MULAI MAIN</button>
+    <p id="title-best" class="best-line">Belum ada skor — jadilah yang pertama!</p>
+  </section>
+
+  <!-- Play screen: the chain, the required letter, the input, the feedback. -->
+  <main id="screen-play" hidden>
+    <div id="play-grid">
+      <section id="chain-panel">
+        <h2>Rantai kata</h2>
+        <div id="chain-list"></div>
+        <p id="golden-note" class="golden-note" hidden></p>
+      </section>
+      <section id="input-panel">
+        <p class="letter-label">Kata berikutnya harus diawali huruf</p>
+        <div id="letter-big">A</div>
+        <div id="input-row">
+          <input id="word-input" type="text" autocomplete="off" autocapitalize="characters"
+                 spellcheck="false" maxlength="12" placeholder="Ketik kata…" aria-label="Ketik kata">
+          <button id="btn-submit" class="big-button">Kirim ⏎</button>
+        </div>
+        <p id="feedback" class="feedback" data-kind="" role="status"></p>
+        <div id="button-row">
+          <button id="btn-hint" class="small-button">💡 Petunjuk (−25)</button>
+          <button id="btn-mute" class="small-button">🔊 Suara nyala</button>
+        </div>
+        <p id="hud-hints" class="hints-line">Petunjuk: 3</p>
+      </section>
+    </div>
+  </main>
+
+  <!-- Game over: the final numbers and a restart. -->
+  <section id="screen-over" hidden>
+    <h1>RANTAI PUTUS!</h1>
+    <p class="tagline">Waktu atau nyawamu habis — tapi rantaimu tercatat.</p>
+    <div class="score-card">
+      <div class="score-big"><span class="hud-label">SKOR AKHIR</span><span id="over-score">0</span></div>
+      <p id="over-new-best" class="new-best" hidden>★ Skor terbaik baru! ★</p>
+      <dl>
+        <div><dt>Panjang rantai</dt><dd id="over-chain">0</dd></div>
+        <div><dt>Kata dimainkan</dt><dd id="over-words">0</dd></div>
+        <div><dt>Kata terpanjang</dt><dd id="over-best-word">—</dd></div>
+      </dl>
+    </div>
+    <button id="btn-restart" class="big-button">↻ MAIN LAGI</button>
+  </section>
+</div>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
